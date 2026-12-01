@@ -366,6 +366,10 @@
     "sesiones/facu-sesion-pre-bautismo": {
       "titulo": "Facu - Sesion pre bautismo",
       "descripcion": "Parque Independencia | Rosario"
+    },
+    "eventos/fiesta-clean": {
+      "titulo": "Fiesta Clean",
+      "descripcion": "Mapu | Rosario"
     }
   }
 }
