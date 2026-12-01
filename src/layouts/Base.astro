@@ -1,11 +1,13 @@
 ---
+import { createHash } from 'node:crypto';
 import '@fontsource-variable/montserrat';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
-import { sitio } from '../data/site';
+import { google, sitio } from '../data/site';
 import { url } from '../lib/rutas';
+import { NO_CONTAR } from '../lib/visitas';
 
 interface Props {
   titulo?: string;
@@ -19,6 +21,30 @@ const { titulo, descripcion = sitio.descripcion, activo, privada = false } = Ast
 const tituloCompleto = titulo
   ? `${titulo} · ${sitio.marca} ${sitio.bajada}`
   : `${sitio.marca} · ${sitio.bajada} en Rosario`;
+
+// Etiqueta de Google: solo en las páginas públicas de la web publicada. Va escrita en el
+// HTML para que Google la detecte. En el navegador del administrador (y en los
+// automatizados) se apaga la medición, igual que en el contador propio.
+const conGoogle = import.meta.env.PROD && !privada && google.contenedor !== '';
+const etiqueta = 'https://www.googletagmanager.com';
+const inicioGoogle = `
+  try {
+    if (navigator.webdriver || localStorage.getItem('${NO_CONTAR}')) window['ga-disable-${google.medicion}'] = true;
+  } catch (e) {}
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`;
+
+// CSP: el panel y el área de clientes siguen con la política estricta de astro.config.mjs.
+if (conGoogle) {
+  const medicion = `${etiqueta} https://*.google-analytics.com https://*.analytics.google.com`;
+  Astro.csp?.insertScriptResource("'self'");
+  Astro.csp?.insertScriptResource(etiqueta);
+  Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(inicioGoogle).digest('base64')}`);
+  Astro.csp?.insertDirective(`connect-src ${medicion}`);
+  Astro.csp?.insertDirective(`img-src ${medicion}`);
+}
 ---
 
 <!doctype html>
@@ -26,6 +52,8 @@ const tituloCompleto = titulo
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {conGoogle && <script is:inline set:html={inicioGoogle} />}
+    {conGoogle && <script is:inline async src={`${etiqueta}/gtm.js?id=${google.contenedor}`} />}
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content="#06080c" />

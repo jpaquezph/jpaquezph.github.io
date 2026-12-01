@@ -30,6 +30,10 @@ export const supabase = {
   correoUsuarios: 'jpaquezph.clientes@gmail.com',
 };
 
+// Etiqueta de Google de las páginas públicas: el contenedor y la propiedad de Analytics
+// a la que manda los datos. Con `contenedor` vacío, no se carga.
+export const google = { contenedor: 'GTM-PS2BS78Z', medicion: 'G-2KX2JHK5KE' };
+
 // Medidas del banner del encabezado de la página de cada cliente: las mismas que los
 // banners de los proyectos. Se muestran como guía en el panel de administración.
 export const bannerCliente = { ancho: 2400, alto: 800, anchoMinimo: 1600 };

@@ -13,7 +13,8 @@ export default defineConfig({
   // Política de seguridad de contenido (CSP). Astro agrega a cada página un <meta>
   // con los hashes de sus propios scripts y estilos, así que el navegador solo
   // ejecuta el código del sitio: un script inyectado (XSS) no corre, y la página
-  // solo puede hablar con el propio sitio y con Supabase.
+  // solo puede hablar con el propio sitio y con Supabase. Las páginas públicas suman los
+  // dominios de Google Analytics (src/layouts/Base.astro).
   security: {
     csp: {
       directives: [
