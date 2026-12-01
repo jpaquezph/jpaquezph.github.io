@@ -369,7 +369,8 @@
     },
     "eventos/fiesta-clean": {
       "titulo": "Fiesta Clean",
-      "descripcion": "Mapu | Rosario"
+      "descripcion": "Mapu | Rosario",
+      "tapa": 119
     }
   }
 }
